@@ -27,18 +27,25 @@ Los recursos de CPU de la aplicación son necesarios para calcular el porcentaje
 de utilización del HPA. En un clúster local, confirma que `kubectl top pods` y
 `kubectl top nodes` responden antes de verificar el escalado.
 
+En Docker Desktop, la prueba local requirió iniciar Metrics Server con
+`--kubelet-insecure-tls` debido al certificado del kubelet. Esa opción desactiva
+la validación del certificado; úsala solo en un clúster local de demostración,
+nunca como configuración de producción.
+
 ## Instalación
 
 1. Publica este proyecto en un repositorio Git y ajusta `spec.source.repoURL` en
    `argocd/application.yml` si el repositorio tiene otra URL.
 2. Conecta `kubectl` al clúster deseado e instala Argo CD y Metrics Server si aún
    no existen.
-3. Crea la aplicación de Argo CD una sola vez:
+3. Crea la aplicación de Argo CD:
 
    ```powershell
    kubectl apply -f argocd/application.yml
    ```
 
+   Si modificas la definición de la propia Application, vuelve a aplicar este
+   archivo; Argo CD observa la ruta `k8s/`, no `argocd/`.
 4. Comprueba en Argo CD que la aplicación esté `Healthy` y `Synced`. Los cambios
    posteriores en `k8s/` se detectan y sincronizan automáticamente.
 5. Accede a `http://<IP-de-un-nodo>:30081`. En Docker Desktop normalmente se

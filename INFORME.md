@@ -16,25 +16,34 @@ con sincronización automática en Argo CD y escalado horizontal basado en CPU.
 
 ## Evidencias de ejecución
 
-El entorno disponible durante la preparación fue el clúster local `docker-desktop`
-(Kubernetes 1.32.2, nodo en estado `Ready`). En la inspección inicial no estaban
-instalados Metrics Server ni Argo CD. Por ello, las comprobaciones de HPA,
-sincronización de Argo CD y acceso HTTP requieren instalar estos componentes y
-publicar primero el repositorio.
+Repositorio público: https://github.com/JoseCarvajal1264/argo-cd-kubernetes-gitops
 
-Agrega aquí capturas de pantalla tomadas después de completar esas
-comprobaciones:
+Validación ejecutada en el clúster local `docker-desktop` (Kubernetes 1.32.2,
+nodo `Ready`):
 
-1. Argo CD mostrando `gitops-web` en estado `Healthy` y `Synced`.
-2. Terminal o consola mostrando `kubectl get deployment,service,hpa,pods -n
-   pawtential-demo` y el HPA con objetivo de CPU.
-3. Navegador mostrando la página accesible en `http://localhost:30081`.
-4. Evidencia del HPA después de generar carga, con más de dos pods listos (si la
-   capacidad del clúster permite escalar).
-5. Historial Git/Argo CD que muestre un cambio en el repositorio sincronizado.
+- Metrics Server 0.9.1 operativo; `kubectl top nodes` y `kubectl top pods`
+  devolvieron métricas.
+- Argo CD `gitops-web`: `Synced` y `Healthy`, en la revisión
+  `25559c4f4e915d7d3dabae84d0cc6590a4e97059`. Un segundo commit cambió la
+  configuración de reconciliación y Argo CD detectó y sincronizó esa revisión.
+- `Deployment/web`: escaló desde 2 hasta 5 pods listos durante una prueba
+  temporal de CPU; el HPA registró escalados a 4 y 5 réplicas. Al retirar la
+  carga y completar el período de estabilización, el HPA redujo el Deployment
+  nuevamente a 2 pods listos.
+- HPA: `Deployment/web`, objetivo de CPU 50%, mínimo 2 y máximo 5; con Metrics
+  Server disponible reportó métricas válidas.
+- Service: `NodePort` 30081. Una solicitud a `http://localhost:30081` respondió
+  HTTP 200 con la página predeterminada de NGINX.
 
-No se incluyen capturas simuladas: deben corresponder a una ejecución real del
-clúster y del repositorio publicado.
+En este clúster Docker Desktop fue necesario iniciar Metrics Server con
+`--kubelet-insecure-tls` para aceptar el certificado del kubelet local. No uses
+esa opción en producción.
+
+### Capturas
+
+![Repositorio público en GitHub](evidencias/01-repositorio.png)
+
+![Aplicación web accesible por NodePort](evidencias/02-aplicacion.png)
 
 ## Conclusión
 
