@@ -12,7 +12,7 @@ con sincronización automática en Argo CD y escalado horizontal basado en CPU.
 | Deployment `web` | 2 réplicas iniciales; imagen NGINX; puerto HTTP 80; requests de CPU `100m` y memoria `64Mi`; limits de CPU `500m` y memoria `128Mi`. |
 | Service `web` | Tipo `NodePort`; puerto 80 hacia el puerto HTTP de los pods; NodePort 30081. |
 | HPA `web` | Mínimo 2, máximo 5; utilización objetivo de CPU 50%; escala el Deployment `web`. |
-| Argo CD `Application` `gitops-web` | Rama `HEAD`, ruta `k8s`, sincronización automática, poda y autocorrección habilitadas. |
+| Argo CD `Application` `gitops-web` | Rama `HEAD`, ruta `k8s`, sincronización automática, poda y autocorrección habilitadas; ignora `/spec/replicas` para permitir el control del HPA. |
 
 ## Evidencias de ejecución
 

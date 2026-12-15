@@ -12,6 +12,9 @@ manifiestos de Kubernetes están en `k8s/` y la definición de Argo CD está en
 - `HorizontalPodAutoscaler`: entre 2 y 5 réplicas, con objetivo de CPU del 50%.
 - `Application` de Argo CD: observa `k8s/` en la rama predeterminada y sincroniza
   automáticamente; también poda recursos eliminados y corrige cambios manuales.
+- Argo CD ignora `Deployment.spec.replicas` para que su autocorrección no compita
+  con el HPA. El manifiesto declara el valor inicial de dos réplicas; después, el
+  HPA administra ese campo dentro de los límites configurados.
 
 ## Requisitos
 
@@ -58,8 +61,8 @@ por debajo de dos.
 1. Cambia un valor de `k8s/` y publica el commit.
 2. Observa en Argo CD la transición de estado y la sincronización automática.
 3. Para comprobar `selfHeal`, cambia temporalmente el número de réplicas con
-   `kubectl scale`; Argo CD debe restaurar el valor declarado en Git, mientras
-   que el HPA conserva el control del escalado automático.
+   `kubectl scale`; Argo CD corrige los demás campos administrados desde Git,
+   mientras que el HPA conserva el control de las réplicas.
 
 No uses `kubectl apply` directamente sobre los recursos de la aplicación después
 del bootstrap: Git debe permanecer como fuente de verdad.

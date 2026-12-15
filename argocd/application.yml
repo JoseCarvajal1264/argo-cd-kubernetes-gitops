@@ -14,9 +14,17 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: pawtential-demo
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: web
+      namespace: pawtential-demo
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
