@@ -6,6 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/name: gitops-web
     app.kubernetes.io/part-of: argocd-kubernetes-demo
+    app.kubernetes.io/managed-by: argocd
 spec:
   replicas: 2
   selector:

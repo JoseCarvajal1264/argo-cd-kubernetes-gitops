@@ -23,9 +23,9 @@ nodo `Ready`):
 
 - Metrics Server 0.9.1 operativo; `kubectl top nodes` y `kubectl top pods`
   devolvieron métricas.
-- Argo CD `gitops-web`: `Synced` y `Healthy`, en la revisión
-  `25559c4f4e915d7d3dabae84d0cc6590a4e97059`. Un segundo commit cambió la
-  configuración de reconciliación y Argo CD detectó y sincronizó esa revisión.
+- Argo CD `gitops-web`: `Synced` y `Healthy`. Un cambio de etiqueta en el
+  Deployment se publicó en Git y Argo CD lo aplicó automáticamente, sin ejecutar
+  `kubectl apply` sobre el Deployment.
 - `Deployment/web`: escaló desde 2 hasta 5 pods listos durante una prueba
   temporal de CPU; el HPA registró escalados a 4 y 5 réplicas. Al retirar la
   carga y completar el período de estabilización, el HPA redujo el Deployment
@@ -50,4 +50,4 @@ esa opción en producción.
 Los manifiestos expresan el estado deseado y Argo CD queda configurado para
 conciliarlo con Kubernetes automáticamente. El HPA necesita Metrics Server y
 métricas de CPU disponibles; el acceso por NodePort necesita conectividad al
-nodo y al puerto 30080.
+nodo y al puerto 30081.
